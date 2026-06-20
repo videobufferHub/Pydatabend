@@ -15,12 +15,8 @@ ffmpeg -i "{input_file}" \
 output.avi
 
 cp output.avi glitch.avi
-
-for OFF in $(seq 200000 10000 3000000); do
-  head -c 200 /dev/urandom | \
-  dd of=glitch.avi bs=1 seek=$OFF conv=notrunc 2>/dev/null
-done
 '''
+
     subprocess.run(cmd, shell=True)
 
 
